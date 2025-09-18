@@ -8,6 +8,13 @@ use App\Http\Controllers\JournalEntryController;
 use App\Http\Controllers\LedgerController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UnitController;
+use App\Http\Controllers\SantriController;
+use App\Http\Controllers\MentorController;
+use App\Http\Controllers\MateriController;
+use App\Http\Controllers\QuizSoalController;
+use App\Http\Controllers\PerilakuRisikoController;
+
+
 
 Route::get('/', function () {
     return view('frontend');
@@ -51,5 +58,11 @@ Route::middleware(['auth'])->group(function () {
 
     Route::resource('/periode-akuntansi', AccountingPeriodController::class)->except(['show']);
     Route::resource('units', UnitController::class);
+
+   Route::resource('santri', SantriController::class);
+   Route::resource('mentor', MentorController::class);
+   Route::resource('materi', MateriController::class);
+   Route::resource('quiz-soal', QuizSoalController::class);
+   Route::resource('perilaku-risiko', PerilakuRisikoController::class);
 
 });

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>@yield('title', 'Akuntansi - Kelola Keuangan Anda')</title>
+    <title>@yield('title', 'Edukasi - Kelola Pengajaran')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -79,7 +79,7 @@
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark bg-danger">
         <div class="container">
-            <a class="navbar-brand" href="{{ url('/dashboard') }}">Akuntansi</a>
+            <a class="navbar-brand" href="{{ url('/dashboard') }}">Edukasi</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -96,6 +96,20 @@
                             <li><a class="dropdown-item" href="{{ route('journals.penutup') }}">Jurnal Penutup</a></li>
                             <li><a class="dropdown-item" href="{{ route('ledger.index') }}">Buku Besar</a></li>
                             <li><a class="dropdown-item" href="{{ route('cashbank.index') }}">Kas & Bank</a></li>
+                        </ul>
+                    </li>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="menuTransaksi" data-bs-toggle="dropdown">
+                            Data Edukasi
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ route('santri.index') }}">Data Santri</a></li>
+                            <li><a class="dropdown-item" href="{{ route('mentor.index') }}">Data Mentor</a></li>
+                            <li><a class="dropdown-item" href="{{ route('materi.index') }}">Materi</a></li>
+                            <li><a class="dropdown-item" href="{{ route('quiz-soal.index') }}">Soal Quis</a></li>
                         </ul>
                     </li>
 
@@ -171,9 +185,9 @@
     @if (!trim($__env->yieldContent('content')))
         <section class="hero-section">
             <div class="container">
-                <h1 class="animate__animated animate__fadeInDown">Aplikasi Akuntansi Modern</h1>
+                <h1 class="animate__animated animate__fadeInDown">Edukasi Interaktif</h1>
                 <p class="lead animate__animated animate__fadeInUp">
-                    Kelola semua aspek keuangan bisnis Anda dengan mudah, akurat, dan efisien.
+                    Ruang Belajar Anda
                 </p>
                 <div class="mt-4 animate__animated animate__fadeInUp animate__delay-1s">
                     @auth
